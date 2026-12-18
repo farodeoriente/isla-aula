@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>遗忘之岛 · 课堂入口</title>
+<style>body{margin:0;display:grid;place-items:center;min-height:100vh;background:radial-gradient(ellipse at 68% 12%,#286c7e,transparent 58%),linear-gradient(146deg,#163556,#04152d);font:18px system-ui;color:#d4ede9;text-align:center}main{width:min(90%,560px)}small{letter-spacing:.25em;color:#e5c27b}h1{font:700 clamp(38px,6vw,72px) serif;letter-spacing:.1em;color:#fff4d8}progress{width:80%;accent-color:#e3ba69}button{background:#ffdf97;color:#182a47;padding:10px 24px;border:0;border-radius:20px;font:inherit}</style>
+<main><small>LA ISLA OLVIDADA</small><h1>遗忘之岛</h1><progress value="0" max="1"></progress><p role="status">正在靠岸…</p><button hidden onclick="location.reload()">重新加载</button></main>
+<script>
+(async()=>{
+ const label=document.querySelector('p'),meter=document.querySelector('progress'),files=["part-0.bin","part-1.bin","part-2.bin","part-3.bin","part-4.bin"]
+ const token=location.hash.slice(1)
+ if(!/^[A-Za-z0-9_-]{43}$/.test(token)){label.textContent='请使用老师提供的完整课堂链接打开。';meter.hidden=true;return}
+ try{
+ const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt'])
+ let done=0
+ meter.max=files.length
+ label.textContent='正在加载课堂资源，请稍候…'
+ const chunks=await Promise.all(files.map(async f=>{
+  const r=await fetch(f)
+  if(!r.ok)throw Error('load')
+  const bytes=await r.arrayBuffer()
+  meter.value=++done;label.textContent='正在加载课堂资源　'+done+' / '+files.length
+  return bytes
+ }))
+ label.textContent='即将抵达潮汐学院…'
+ const data=new Uint8Array(await new Blob(chunks).arrayBuffer())
+ const compressed=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12)},key,data.subarray(12))
+ const game=await new Response(new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+ document.open();document.write(game);document.close()
+ }catch{label.textContent='加载未完成，请检查完整链接和网络，使用新版 Edge 或 Chrome 重试。';document.querySelector('button').hidden=false}
+})()
+</script></html>
