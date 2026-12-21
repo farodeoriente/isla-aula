@@ -1,0 +1,23 @@
+--- a/岛屿源/图鉴.js
++++ b/岛屿源/图鉴.js
+@@ -45,2 +45,3 @@
+ function dexGrid(){
++ if(param?.challenge!==undefined)return challengeView(param.challenge)
+  const known=dexSlots.filter(collected)
+@@ -59,2 +60,3 @@
+  return '<div class="dexHeading"><span>'+icon('compass')+'伙伴图鉴</span><strong>'+known.length+' / '+dexSize+'</strong></div>'+
++  btn('五题挑战 · 勋章 '+challengeCount()+'/50',"pop('deck',{challenge:-1})",'gold')+
+   '<div class="dexTools"><div class="dexTabs">'+tabs+'</div>'+nav+'</div>'+grid+
+--- a/岛屿源/对战.js
++++ b/岛屿源/对战.js
+@@ -94,2 +94,3 @@
+ function deck(){
++ if(param?.challenge!==undefined)return dexGrid()
+  if(param!==null){
+--- a/岛屿源/编排.py
++++ b/岛屿源/编排.py
+@@ -52,3 +52,3 @@
+ }
+-const [QUESTIONS,ICONS,VOICE,STROKES,LESSONS]="""+dump(data)+";\nconst classCards="+dump(cards)+",hoennCards="+dump(starters)+";\nconst pokemonPack="+dump(pack())+";\n"+'\n'.join(read(s) for s in ['cast.js','卡面.js','宝可梦.js','题面.js','复习.js','系统.js','案件.js','训练.js','对战.js','进化.js','课堂.js','图鉴.js','装扮.js','材质.js','皮肤.js','教师.js','界面.js'])+'\n</script></body></html>'
++const [QUESTIONS,ICONS,VOICE,STROKES,LESSONS]="""+dump(data)+";\nconst classCards="+dump(cards)+",hoennCards="+dump(starters)+";\nconst pokemonPack="+dump(pack())+";\n"+'\n'.join(read(s) for s in ['cast.js','卡面.js','宝可梦.js','题面.js','复习.js','系统.js','案件.js','训练.js','五题挑战.js','对战.js','进化.js','课堂.js','图鉴.js','装扮.js','材质.js','皮肤.js','教师.js','界面.js'])+'\n</script></body></html>'
+ target=Path("遗忘之岛.html")

@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>五题挑战 · 独立预览</title>
+<style>
+body{max-width:42rem;margin:8vh auto;padding:1rem;background:#edf7f6;color:#143a42;font:18px/1.6 system-ui}
+main{padding:1.5rem;background:white;border-radius:20px}
+button{font:inherit;margin:4px;padding:.5rem .85rem;border:0;border-radius:10px;background:#146462;color:white;cursor:pointer}
+.gold{background:#ffcf64;color:#403315}
+</style>
+<p>五题挑战 · 测试进度仅保留在当前窗口</p>
+<main></main><p role="status"></p>
+<button onclick="sessionStorage.removeItem(key);location.reload()">重置测试进度</button>
+<script src="五题挑战.js"></script>
+<script>
+const key='isla-preview-50-v1',isGuest=false,modal='deck'
+let S=JSON.parse(sessionStorage.getItem(key)||'{}'),param=null
+function save(){sessionStorage.setItem(key,JSON.stringify(S))}
+function esc(value){const el=document.createElement('span');el.textContent=value;return el.innerHTML}
+function btn(label,action,style=''){return '<button class="'+style+'" onclick="'+action+'">'+label+'</button>'}
+function toast(message){document.querySelector('[role=status]').textContent=message}
+function pop(view,next=null){param=next;render()}
+function render(){
+ toast('')
+ document.querySelector('main').innerHTML=param===null?
+ '<h2>图鉴入口预览</h2>'+btn('五题挑战 · 勋章 '+challengeCount()+'/50',"pop('deck',{challenge:-1})",'gold'):
+ challengeView(param.challenge)
+}
+render()
+</script>
